@@ -25,7 +25,7 @@ For more information check out the [NZPRG Blog](https://robots.org.nz/) and [NZP
 
 ## Copyright & License
 
-All contents (including software, documentation and images) Copyright 2020-2026 by Murray Altheim, All Rights Reserved.
+All contents (including software, documentation and images) Copyright 2020-2026 by Ichiro Furusato, All Rights Reserved.
 
 Software and documentation are distributed under the MIT License, see LICENSE file included with project.
 

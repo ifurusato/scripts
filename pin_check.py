@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 #
-# Copyright 2020 by Murray Altheim. All rights reserved. This file is part of
+# Copyright 2020 by Ichiro Furusato. All rights reserved. This file is part of
 # the Robot OS project and is released under the "Apache Licence, Version 2.0".
 # Please see the LICENSE file included as part of this package.
 #
-# author:   altheim
+# author:   Ichiro Furusato
 # created:  2020-01-18
 # modified: 2020-02-06
 #
