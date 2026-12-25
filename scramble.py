@@ -325,7 +325,6 @@ def main():
     ap = argparse.ArgumentParser(description="Scramble the text of <p> elements.")
     ap.add_argument("source", help="HTML file to read (UTF-8)")
     ap.add_argument("target", help="file to create; must not already exist")
-    ap.add_argument("--seed", type=int, help="repeat a particular scramble")
     ap.add_argument("--model", default="en_core_web_sm", help="spaCy model")
     args = ap.parse_args()
 
@@ -337,7 +336,7 @@ def main():
     try:
         with open(args.source, encoding="utf-8", newline="") as f:
             source = f.read()
-        result = scramble_html(source, spacy.load(args.model), random.Random(args.seed))
+        result = scramble_html(source, spacy.load(args.model), random.Random())
         # Mode "x" refuses to overwrite, even if the file has just appeared.
         with open(args.target, "x", encoding="utf-8", newline="") as f:
             f.write(result)
