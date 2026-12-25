@@ -34,6 +34,15 @@
 #    spacy>=3.8,<3.9
 #    en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
 #
+# Then execute:
+# 
+#   python3 -m venv .venv
+#   .venv/bin/python -m pip install -r requirements.txt
+#
+# Then run the script via:
+#
+#   .venv/bin/python scramble.py in.html out.html
+#
 
 import argparse
 import html
@@ -54,7 +63,6 @@ BLOCK = {"address", "article", "aside", "blockquote", "body", "div", "dl",
          "section", "table", "ul", "li", "td", "th", "tr"}
 ENTITY = re.compile(r"&(?:#\d+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);")
 MOVABLE = {"NOUN", "VERB", "ADJ", "ADV"}
-
 
 class Tokenizer(HTMLParser):
     """
@@ -181,18 +189,18 @@ def find_words(para, doc):
     return words
 
 
-def cycle(items, rng):
+def cycle(items):
     """
     Shuffle so that no item keeps its own position (Sattolo's algorithm).
     """
     items = list(items)
     for i in range(len(items) - 1, 0, -1):
-        j = rng.randrange(i)
+        j = random.randrange(i)
         items[i], items[j] = items[j], items[i]
     return items
 
 
-def scramble_paragraph(para, nlp, rng):
+def scramble_paragraph(para, nlp):
     """
     Return a list of (raw start, raw end, replacement) edits.
     """
@@ -231,7 +239,7 @@ def scramble_paragraph(para, nlp, rng):
     arrives = {}                      # slot index -> index of the word put there
     for slots in pools.values():
         if len(slots) > 1:
-            arrives.update(zip(slots, cycle(slots, rng)))
+            arrives.update(zip(slots, cycle(slots)))
 
     # Single-word elements go wherever their word goes.
     travelling = {i for i, ns in covered.items()
@@ -309,10 +317,10 @@ def scramble_paragraph(para, nlp, rng):
     return edits
 
 
-def scramble_html(source, nlp, rng):
+def scramble_html(source, nlp):
     edits = []
     for tokens in paragraphs(source):
-        edits += scramble_paragraph(Paragraph(source, tokens), nlp, rng)
+        edits += scramble_paragraph(Paragraph(source, tokens), nlp)
     out, pos = [], 0
     for start, end, text in sorted(edits, key=lambda e: (e[0], e[1])):
         out += [source[pos:start], text]
@@ -336,7 +344,7 @@ def main():
     try:
         with open(args.source, encoding="utf-8", newline="") as f:
             source = f.read()
-        result = scramble_html(source, spacy.load(args.model), random.Random())
+        result = scramble_html(source, spacy.load(args.model))
         # Mode "x" refuses to overwrite, even if the file has just appeared.
         with open(args.target, "x", encoding="utf-8", newline="") as f:
             f.write(result)
