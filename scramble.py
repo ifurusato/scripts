@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 #
-# Copyright 2020-2026 by Ichiro Furusato. All rights reserved. This file is part
-# of the Robot Operating System project, released under the MIT License. Please
-# see the LICENSE file included as part of this package.
+# Copyright 2026 by Ichiro Furusato. All rights reserved.
+# This file is released under the MIT License.
+# Please see the LICENSE file included as part of this package.
 #
 # author:   Ichiro Furusato
-# created:  2026-06-07
-# modified: 2026-06-08
+# created:  2026-12-25
+# modified: 2026-12-25
 #
 # DESCRIPTION ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
 #
